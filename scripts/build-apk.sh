@@ -9,7 +9,7 @@ npm install --legacy-peer-deps
 npm run build
 
 echo "2/4 Configuring Capacitor Android project..."
-npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+npm install --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
 if [ ! -d "android" ]; then
   npx cap add android
 fi
@@ -29,7 +29,7 @@ for dir in android/app/src/main/res/mipmap-*; do
 done
 
 echo "4/4 Compiling Android APK..."
-(cd android && ./gradlew assembleDebug)
+(cd android && chmod +x gradlew && ./gradlew assembleDebug)
 cp android/app/build/outputs/apk/debug/app-debug.apk Kanso-Sudoku.apk
 
 echo "Done! Sideload Kanso-Sudoku.apk onto your Android phone."
