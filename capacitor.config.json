@@ -1,0 +1,11 @@
+{
+  "appId": "com.kanso.sudoku",
+  "appName": "Kanso Sudoku",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#F6F6F4",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#18181B"/>
+  <rect x="96" y="96" width="320" height="320" rx="28" fill="#F6F6F4"/>
+  <!-- 3x3 grid lines -->
+  <line x1="202.67" y1="96" x2="202.67" y2="416" stroke="#18181B" stroke-width="10"/>
+  <line x1="309.33" y1="96" x2="309.33" y2="416" stroke="#18181B" stroke-width="10"/>
+  <line x1="96" y1="202.67" x2="416" y2="202.67" stroke="#18181B" stroke-width="10"/>
+  <line x1="96" y1="309.33" x2="416" y2="309.33" stroke="#18181B" stroke-width="10"/>
+  <!-- Highlighted center cell -->
+  <rect x="207.67" y="207.67" width="96.66" height="96.66" fill="#2563EB"/>
+  <!-- Subtle dot accents representing digits -->
+  <circle cx="149.33" cy="149.33" r="14" fill="#18181B"/>
+  <circle cx="362.67" cy="149.33" r="14" fill="#18181B"/>
+  <circle cx="256" cy="256" r="16" fill="#FFFFFF"/>
+  <circle cx="149.33" cy="362.67" r="14" fill="#18181B"/>
+  <circle cx="362.67" cy="362.67" r="14" fill="#18181B"/>
+</svg>
