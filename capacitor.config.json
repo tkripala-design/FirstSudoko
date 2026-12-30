@@ -6,6 +6,7 @@
     "backgroundColor": "#F6F6F4",
     "allowMixedContent": false,
     "captureInput": true,
-    "webContentsDebuggingEnabled": false
+    "webContentsDebuggingEnabled": false,
+    "adjustMarginsForEdgeToEdge": "force"
   }
 }
