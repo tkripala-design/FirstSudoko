@@ -12,10 +12,12 @@
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+    overflow-x: hidden;
   }
 
   body {
     overscroll-behavior-y: none;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {

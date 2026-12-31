@@ -778,6 +778,7 @@ export default function App() {
                 lastErrorIndex={lastErrorIndex}
                 lastPlacedIndex={lastPlacedIndex}
                 phase={game.phase}
+                notesMode={notesMode}
                 highlightMatching={preferences.highlightMatching}
                 onSelectCell={(idx) => setSelectedIndex(idx)}
                 onResume={() =>

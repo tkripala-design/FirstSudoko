@@ -74,9 +74,9 @@ export const DifficultyManager: React.FC<DifficultyManagerProps> = ({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       {/* Standard Levels — Instant 1-tap start */}
-      <section aria-labelledby="standard-levels-heading">
+      <section aria-labelledby="standard-levels-heading" className="min-w-0">
         <h3
           id="standard-levels-heading"
           className="font-display text-sm font-semibold text-[#18181B] dark:text-[#F4F4F5]"
@@ -95,7 +95,7 @@ export const DifficultyManager: React.FC<DifficultyManagerProps> = ({
                 key={preset.id}
                 type="button"
                 onClick={() => onStartDifficulty(preset)}
-                className={`text-left p-4 rounded-2xl bg-white dark:bg-[#181A1F] border transition active:scale-[0.99] hover:border-[#2563EB] dark:hover:border-[#60A5FA] ${
+                className={`w-full min-w-0 text-left p-4 rounded-2xl bg-white dark:bg-[#181A1F] border transition active:scale-[0.99] hover:border-[#2563EB] dark:hover:border-[#60A5FA] ${
                   isCurrent
                     ? 'border-[#2563EB] dark:border-[#60A5FA]'
                     : 'border-[#E4E4E0] dark:border-[#2A2D36]'
@@ -264,28 +264,28 @@ export const DifficultyManager: React.FC<DifficultyManagerProps> = ({
                 <span className="block text-sm font-medium text-[#18181B] dark:text-[#F4F4F5]">
                   Clue Symmetry
                 </span>
-                <div className="mt-2 grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#F6F6F4] dark:bg-[#111215] border border-[#E4E4E0] dark:border-[#2A2D36]">
+                <div className="mt-2 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#F6F6F4] dark:bg-[#111215] border border-[#E4E4E0] dark:border-[#2A2D36]">
                   <button
                     type="button"
                     onClick={() => setSymmetry('rotational')}
-                    className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
+                    className={`min-h-[40px] min-w-0 px-2 py-1.5 rounded-lg text-xs font-medium transition truncate ${
                       symmetry === 'rotational'
                         ? 'bg-white dark:bg-[#22252E] text-[#18181B] dark:text-[#F4F4F5] shadow-xs'
                         : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
                     }`}
                   >
-                    Classic 180° Symmetric
+                    180° Symmetric
                   </button>
                   <button
                     type="button"
                     onClick={() => setSymmetry('free')}
-                    className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
+                    className={`min-h-[40px] min-w-0 px-2 py-1.5 rounded-lg text-xs font-medium transition truncate ${
                       symmetry === 'free'
                         ? 'bg-white dark:bg-[#22252E] text-[#18181B] dark:text-[#F4F4F5] shadow-xs'
                         : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
                     }`}
                   >
-                    Free Asymmetric
+                    Free Layout
                   </button>
                 </div>
               </div>

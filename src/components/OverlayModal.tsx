@@ -30,20 +30,20 @@ export const OverlayModal: React.FC<OverlayModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="overlay-modal-title"
-      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4 overflow-hidden"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full sm:max-w-2xl max-h-[88dvh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#F6F6F4] dark:bg-[#111215] border-t sm:border border-[#E4E4E0] dark:border-[#2A2D36] shadow-2xl overflow-hidden">
+      <div className="w-full max-w-full sm:max-w-2xl min-w-0 max-h-[88dvh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#F6F6F4] dark:bg-[#111215] border-t sm:border border-[#E4E4E0] dark:border-[#2A2D36] shadow-2xl overflow-hidden">
         {/* Grab handle on mobile */}
         <div className="pt-2.5 pb-1 sm:hidden flex justify-center shrink-0">
           <div className="w-10 h-1 rounded-full bg-[#D4D4CE] dark:bg-[#323642]" />
         </div>
 
         {/* Sticky Modal Header */}
-        <div className="px-5 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-4 border-b border-[#E4E4E0] dark:border-[#242730] bg-white dark:bg-[#181A1F] shrink-0">
-          <div className="min-w-0">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 border-b border-[#E4E4E0] dark:border-[#242730] bg-white dark:bg-[#181A1F] shrink-0 min-w-0">
+          <div className="min-w-0 flex-1">
             <h2
               id="overlay-modal-title"
               className="font-display text-lg font-bold tracking-tight text-[#18181B] dark:text-[#F4F4F5] truncate"
@@ -67,7 +67,7 @@ export const OverlayModal: React.FC<OverlayModalProps> = ({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 pb-safe">
+        <div className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-4 sm:px-6 py-5 pb-safe">
           {children}
         </div>
       </div>

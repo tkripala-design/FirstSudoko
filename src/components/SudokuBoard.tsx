@@ -12,6 +12,7 @@ interface SudokuBoardProps {
   lastErrorIndex: number | null;
   lastPlacedIndex: number | null;
   phase: GamePhase;
+  notesMode: boolean;
   highlightMatching: boolean;
   onSelectCell: (index: number) => void;
   onResume: () => void;
@@ -26,6 +27,7 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
   lastErrorIndex,
   lastPlacedIndex,
   phase,
+  notesMode,
   highlightMatching,
   onSelectCell,
   onResume,
@@ -34,6 +36,7 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
   const selectedCol = selectedIndex !== null ? getCol(selectedIndex) : -1;
   const selectedBox = selectedIndex !== null ? getBox(selectedIndex) : -1;
   const selectedValue = selectedIndex !== null ? values[selectedIndex] : 0;
+  const shouldHighlightNotes = selectedValue !== 0 && (highlightMatching || notesMode);
 
   return (
     <div className="relative w-full aspect-square select-none">
@@ -46,6 +49,7 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
           const r = getRow(idx);
           const c = getCol(idx);
           const b = getBox(idx);
+          const cellNotes = notes[idx] || [];
 
           const isGiven = givens[idx] !== 0;
           const isSelected = idx === selectedIndex;
@@ -58,6 +62,10 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
             selectedValue !== 0 &&
             val === selectedValue &&
             !isSelected;
+          const hasMatchingNote =
+            shouldHighlightNotes &&
+            val === 0 &&
+            cellNotes.includes(selectedValue);
           const isWrong = val !== 0 && !isGiven && val !== solution[idx];
           const isShaking = lastErrorIndex === idx;
           const isPopping = lastPlacedIndex === idx && !isWrong;
@@ -86,7 +94,9 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
           } else if (isWrong) {
             bgClass = 'bg-red-50 dark:bg-red-950/40';
           } else if (isMatchingNumber) {
-            bgClass = 'bg-blue-600/10 dark:bg-blue-400/18';
+            bgClass = 'bg-blue-600/12 dark:bg-blue-400/20';
+          } else if (hasMatchingNote) {
+            bgClass = 'bg-blue-600/8 dark:bg-blue-400/14';
           } else if (isPeer) {
             bgClass = 'bg-[#F2F2EE] dark:bg-[#20232B]';
           }
@@ -98,8 +108,6 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
               ? 'text-[#DC2626] dark:text-[#F87171] font-semibold'
               : 'text-[#2563EB] dark:text-[#60A5FA] font-medium';
           }
-
-          const cellNotes = notes[idx] || [];
 
           return (
             <button
@@ -127,18 +135,18 @@ export const SudokuBoard: React.FC<SudokuBoardProps> = ({
               ) : cellNotes.length > 0 ? (
                 <div
                   aria-hidden="true"
-                  className="grid grid-cols-3 grid-rows-3 w-full h-full place-items-center p-[2px]"
+                  className="grid grid-cols-3 grid-rows-3 w-full h-full place-items-center p-[1px]"
                 >
                   {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
                     const hasNote = cellNotes.includes(d);
-                    const matchNote = highlightMatching && selectedValue === d;
+                    const matchNote = shouldHighlightNotes && selectedValue === d;
                     return (
                       <span
                         key={d}
-                        className={`font-mono tabular-nums text-[clamp(0.54rem,1.9vw,0.72rem)] leading-none ${
+                        className={`font-mono tabular-nums text-[clamp(0.54rem,1.9vw,0.72rem)] leading-none flex items-center justify-center ${
                           hasNote
                             ? matchNote
-                              ? 'text-[#2563EB] dark:text-[#60A5FA] font-bold'
+                              ? 'w-[92%] h-[92%] rounded-[3px] bg-[#2563EB] text-white dark:bg-[#60A5FA] dark:text-[#111215] font-bold'
                               : 'text-[#71717A] dark:text-[#A1A1AA] font-medium'
                             : 'opacity-0'
                         }`}
